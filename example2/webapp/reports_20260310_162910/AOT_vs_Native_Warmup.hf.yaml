@@ -1,0 +1,25 @@
+name: AOT_vs_Native_Warmup
+http:
+  - host: http://localhost:8080
+    sharedConnections: 2000
+  - host: http://localhost:8081
+    sharedConnections: 2000
+phases:
+- warmupObservation:
+    constantRate:
+      duration: 120s
+      usersPerSec: 10000
+      maxSessions: 4000
+      scenario:
+      - test-hotspot-aot:
+        - httpRequest:
+            authority: localhost:8080
+            GET: /hello
+            metric: HotSpot-AOT
+            sync: true
+      - test-native:
+        - httpRequest:
+            authority: localhost:8081
+            GET: /hello
+            metric: Native-Image
+            sync: true
